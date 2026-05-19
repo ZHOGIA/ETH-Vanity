@@ -1,0 +1,37 @@
+[package]
+name        = "eth-vanity"
+version     = "1.0.0"
+edition     = "2021"
+description = "Multi-threaded ETH Vanity Address Generator (Rust)"
+
+[[bin]]
+name = "eth-vanity"
+path = "src/main.rs"
+
+# ── Release profile: maximum speed ────────────────────────────────────────────
+[profile.release]
+opt-level       = 3        # max optimisation
+lto             = true     # link-time optimisation
+codegen-units   = 1        # single codegen unit for better inlining
+strip           = true     # strip debug symbols → smaller binary
+panic           = "abort"  # no unwinding overhead
+
+[dependencies]
+# CLI argument parsing
+clap        = { version = "4", features = ["derive"] }
+
+# secp256k1 elliptic curve (pure Rust, no C deps)
+k256        = "0.13"
+
+# Keccak-256 hash
+sha3        = "0.10"
+
+# Cryptographically-secure random number generation
+rand        = "0.8"
+rand_chacha = "0.3"
+
+# Hex encoding/decoding
+hex         = "0.4"
+
+# Detect logical CPU count
+num_cpus    = "1"
